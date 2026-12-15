@@ -10,7 +10,7 @@
 
 <sub>Consumer track · Long Tail hackathon (CoinGecko API x Superteam)</sub>
 
-**[Live](https://spendthebag.hfsp.cloud)** · **Demo video (3 min max):** {URL}
+**[Live](https://spendthebag.hfsp.cloud)** · **[Code](https://github.com/lpsmurf/spend-the-bag)** · **Demo video (3 min max):** coming soon
 
 <img src="./docs/assets/screen-hero.png" alt="Spend the Bag: headline, Fairy Dust and the live bag console" width="100%" />
 
@@ -204,7 +204,7 @@ Example:
 >
 > **Claude:** (`list_charities`, `plan_donation`, `prepare_donation`) Serbs for Serbs, campaign "For Barič".
 > Sell about 20.9 ALPHA for at least 10.15 USDC, 0.15 USDC fee on top, 10.15 USDC total. Open
-> `https://spend-the-bag.vercel.app/?intent=give&charity=serbs-for-serbs-baric&amount=10` and approve in your wallet. I have not signed or sent anything.
+> `https://spendthebag.hfsp.cloud/?intent=give&charity=serbs-for-serbs-baric&amount=10` and approve in your wallet. I have not signed or sent anything.
 >
 > **You:** Done. (signature) Did it go through?
 >
