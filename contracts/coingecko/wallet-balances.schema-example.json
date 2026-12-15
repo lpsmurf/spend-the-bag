@@ -1,0 +1,79 @@
+{
+  "_note": "SCHEMA EXAMPLE, hand-written from the CoinGecko docs. Not a recorded response; no real wallet data. All numbers are strings.",
+  "recordedAt": "2026-12-12T00:00:00.000Z",
+  "endpoint": "/onchain/wallets/{address}/balances",
+  "params": {
+    "address": "11111111111111111111111111111111",
+    "networks": "solana",
+    "sort": "value_usd_desc",
+    "per_page": "100",
+    "page": "1"
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "id": "11111111111111111111111111111111",
+      "type": "wallet_balances",
+      "attributes": {
+        "wallet_address": "11111111111111111111111111111111",
+        "total_value_usd": "30.5",
+        "total_holdings": "3",
+        "networks": [
+          {
+            "network": "solana",
+            "value_usd": "30.5",
+            "holdings": "3",
+            "last_updated_at": "2026-12-12T00:00:00Z"
+          }
+        ],
+        "balances": [
+          {
+            "network": "solana",
+            "address": "So11111111111111111111111111111111111111112",
+            "token_type": "native",
+            "name": "Solana",
+            "symbol": "SOL",
+            "decimals": "9",
+            "coingecko_coin_id": "solana",
+            "balance_raw": "250000000",
+            "balance": "0.25",
+            "price_usd": "100",
+            "value_usd": "25",
+            "h24_price_change_percentage": "1.5",
+            "total_reserve_in_usd": "40000000"
+          },
+          {
+            "network": "solana",
+            "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "token_type": "spl",
+            "name": "Example Dollar",
+            "symbol": "EXD",
+            "decimals": "6",
+            "coingecko_coin_id": null,
+            "balance_raw": "5500000",
+            "balance": null,
+            "price_usd": "1",
+            "value_usd": "5.5",
+            "h24_price_change_percentage": null,
+            "total_reserve_in_usd": "900000"
+          },
+          {
+            "network": "solana",
+            "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "token_type": "spl",
+            "name": "Unpriced Example",
+            "symbol": "NOPE",
+            "decimals": "0",
+            "coingecko_coin_id": null,
+            "balance_raw": "42",
+            "balance": "42",
+            "price_usd": null,
+            "value_usd": null,
+            "h24_price_change_percentage": null,
+            "total_reserve_in_usd": null
+          }
+        ]
+      }
+    }
+  }
+}

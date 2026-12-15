@@ -1,0 +1,519 @@
+.landing {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+  --primary: #4bcc00;
+  --primary-shadow: #35af00;
+  --primary-text: #0f172a;
+  --label-spend: #16a34a;
+  --label-thin: #d97706;
+  --label-dust: #64748b;
+  --label-none: #94a3b8;
+  --focus: #2563eb;
+  --radius: 8px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --slate-shadow: #cbd5e1;
+
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  .landing {
+    --bg: #0d1217;
+    --surface: #151c24;
+    --card: #1a222c;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #283341;
+    --primary-shadow: #2f9a00;
+    --label-spend: #4ade80;
+    --label-thin: #fbbf24;
+    --label-dust: #94a3b8;
+    --label-none: #64748b;
+    --focus: #60a5fa;
+    --slate-shadow: #0a0e12;
+    color-scheme: dark;
+  }
+}
+
+/* Override bare globals.css rules that style the tool at /app. */
+.landing .main {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.landing h1,
+.landing h2,
+.landing h3 {
+  margin: 0;
+  color: var(--text);
+}
+.landing select {
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+}
+.landing p {
+  margin: 0;
+}
+.landing a {
+  color: inherit;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+@media (min-width: 768px) {
+  .container {
+    padding: 0 24px;
+  }
+}
+
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -64px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+.skip:focus {
+  top: 8px;
+}
+
+.landing :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Buttons */
+.btnPrimary,
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 80ms ease,
+    box-shadow 80ms ease;
+}
+.landing .btnPrimary {
+  color: var(--primary-text);
+  background: var(--primary);
+  box-shadow: 0 4px 0 var(--primary-shadow);
+}
+.landing .btnSecondary {
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 0 var(--slate-shadow);
+}
+.btnPrimary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--primary-shadow);
+}
+.btnSecondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--slate-shadow);
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 64px;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  margin-right: auto;
+  white-space: nowrap;
+}
+.nav {
+  white-space: nowrap;
+  display: none;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.landing .nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 8px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.landing .nav a:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 4px;
+}
+@media (min-width: 960px) {
+  .nav {
+    display: flex;
+  }
+  .wordmark {
+    margin-right: 0;
+  }
+  .headerRow .btnPrimary {
+    margin-left: auto;
+  }
+}
+.headerRow .btnPrimary {
+  padding: 8px 16px;
+}
+
+/* Hero */
+.hero {
+  padding: 48px 0;
+  background: var(--bg);
+}
+.heroGrid {
+  display: grid;
+  gap: 40px;
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .hero {
+    padding: 72px 0;
+  }
+  .heroGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+  }
+}
+.eyebrow {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.landing .h1 {
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 960px) {
+  .landing .h1 {
+    font-size: 56px;
+    line-height: 64px;
+  }
+}
+.sub {
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--text-muted);
+  max-width: 34em;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  padding-bottom: 4px;
+}
+.trust {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+@media (max-width: 640px) {
+  .hero {
+    padding: 24px 0;
+  }
+  .heroGrid {
+    gap: 24px;
+  }
+  .eyebrow {
+    margin-bottom: 8px;
+  }
+  .landing .h1 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .trust {
+    margin-top: 20px;
+  }
+}
+
+/* Sections */
+.section {
+  padding: 48px 0;
+  background: var(--bg);
+}
+.band {
+  background: var(--surface);
+}
+@media (min-width: 768px) {
+  .section {
+    padding: 72px 0;
+  }
+}
+.landing .h2 {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 28px;
+}
+.landing .h3 {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.plain {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.grid3,
+.grid4 {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .grid4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 900px) {
+  .grid3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grid4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+}
+.feature {
+  padding: 4px 0;
+}
+.stepNo {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.icon {
+  display: inline-flex;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.cardText {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 24px;
+}
+.landing .cardText a,
+.landing .note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.landing .cardText a:hover {
+  text-decoration-color: var(--primary);
+}
+.note {
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+
+/* Safety */
+.checks {
+  display: grid;
+  gap: 14px;
+  max-width: 720px;
+}
+.checks li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.checkIcon {
+  flex: none;
+  display: inline-flex;
+  margin-top: 3px;
+  color: var(--label-spend);
+}
+
+/* Footer */
+.footer {
+  padding: 48px 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+}
+.footerGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: space-between;
+}
+.footer .wordmark {
+  margin-right: 0;
+}
+.meta {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.landing .footerLinks a,
+.landing .attribution a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.landing .footerLinks a:hover,
+.landing .attribution a:hover {
+  text-decoration-color: var(--primary);
+}
+.attribution {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing *,
+  .landing *::before,
+  .landing *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keep anchor targets clear of the sticky header. */
+.landing section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Readable measure for running text. */
+.landing p {
+  max-width: 58ch;
+}
+/* Avoid one-word last lines in body copy. */
+.landing p,
+.landing li,
+.landing dd {
+  text-wrap: pretty;
+}
+
+/* The app, in the hero. Its global styles (globals.css) read these names: map them to the landing
+   tokens so it follows light and dark mode. */
+.appCard {
+  --bg: var(--card);
+  --fg: var(--text);
+  --muted: var(--text-muted);
+  --line: var(--border);
+  /* Text-safe accents: --label-* are display colors that fail WCAG AA as small text on light
+     surfaces (white on --label-spend is 3.3:1). These pass >=4.5:1; dark mode restores the
+     label vars in the media query above. */
+  --accent: #166534;
+  --warn: #92400e;
+  --off: #475569;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  scroll-margin-top: 80px;
+  min-width: 0;
+}
+/* Dark mode restores the brighter label colors; must come after the base rule to win. */
+@media (prefers-color-scheme: dark) {
+  .appCard {
+    --accent: var(--label-spend);
+    --warn: var(--label-thin);
+    --off: var(--label-none);
+  }
+}
+.appTitle {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+.walletConnected {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.linkButton {
+  background: none;
+  border: 0;
+  padding: 8px 4px;
+  min-height: 40px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.headerRow button.btnPrimary,
+.headerRow .walletConnected .btnSecondary {
+  padding: 8px 16px;
+}

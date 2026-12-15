@@ -1,0 +1,31 @@
+{
+  "name": "long-tail",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "vitest run",
+    "build": "pnpm -r build",
+    "record-fixtures": "node scripts/record-fixtures.ts",
+    "check:boundary": "node scripts/check-server-boundary.ts",
+    "e2e": "pnpm -r --if-present --workspace-concurrency=1 e2e"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.19.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "pnpm": {
+    "patchedDependencies": {
+      "@solana/wallet-adapter-react-ui": "patches/@solana__wallet-adapter-react-ui.patch"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@long-tail/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared core for the long-tail apps: grounded figures, CoinGecko client with call log, valuation, fiat conversion, Solana helpers, attribution.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": {
+      "types": "./src/server/index.ts",
+      "browser": "./src/server/browser.ts",
+      "default": "./src/server/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.0"
+  },
+  "dependencies": {
+    "@solana/kit": "^8.6.0",
+    "server-only": "^0.0.1"
+  }
+}

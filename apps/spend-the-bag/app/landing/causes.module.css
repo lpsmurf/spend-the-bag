@@ -1,0 +1,249 @@
+.intro {
+  max-width: 640px;
+  margin: -12px 0 48px;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 26px;
+}
+.wrap {
+  display: flex;
+  justify-content: center;
+  /* The vendored viewport peeks past its box; keep it from widening the page on phones. */
+  overflow-x: clip;
+  padding: 4px 0;
+}
+.wrap :global(.carousel-container) {
+  width: 100%;
+}
+
+.slide {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  text-align: left;
+  box-sizing: border-box;
+}
+.featured {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.cover {
+  position: relative;
+  flex: 0 0 120px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.coverImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.coverImgFit {
+  object-fit: contain;
+  padding: 14px 20px;
+  background: var(--surface);
+}
+.coverFeatured {
+  background-image:
+    radial-gradient(
+      circle at 20% 30%,
+      color-mix(in srgb, var(--primary) 35%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      color-mix(in srgb, var(--primary) 25%, transparent),
+      transparent 50%
+    );
+  background-color: color-mix(in srgb, var(--primary) 8%, var(--card));
+  border-bottom-color: var(--primary);
+}
+.monogram {
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  overflow-y: auto;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.badgeApp {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+.title {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.campaign {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.text {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-muted);
+}
+.wallet {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+.wallet code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--text);
+  background: var(--surface);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+.actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.body a {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 22px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.body a:hover {
+  text-decoration-color: var(--primary);
+}
+.body a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.body a.primary {
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--primary-text);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 3px 0 var(--primary-shadow);
+}
+.body a.primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--primary-shadow);
+}
+
+@media (min-width: 640px) {
+  .slide {
+    flex-direction: row;
+  }
+  .cover {
+    flex: 0 0 240px;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+  .coverFeatured {
+    border-right-color: var(--primary);
+  }
+  .monogram {
+    font-size: 64px;
+  }
+  .body {
+    padding: 28px;
+    gap: 10px;
+  }
+  .text {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .body a.primary:active {
+    transform: none;
+  }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 16px 0 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+.facts dt {
+  color: var(--text-muted);
+}
+.facts dd {
+  margin: 0;
+  color: var(--text);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* Target size: the vendored arrows are 32px and dots 20px; lift them to 40px and 24px. */
+.wrap :global(.carousel-arrow) {
+  width: 40px;
+  height: 40px;
+}
+.wrap :global(.carousel-dot) {
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.pause {
+  display: block;
+  margin: 12px auto 0;
+  padding: 8px 16px;
+  min-height: 40px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill, 999px);
+  cursor: pointer;
+}
+.pause:hover {
+  color: var(--text);
+}
+.pause:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

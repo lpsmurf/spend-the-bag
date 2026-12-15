@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Spend the Bag</title>
+  <rect width="64" height="64" rx="14" fill="#0F172A"/>
+  <g fill="none" stroke="#4BCC00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 22h28l3 30H15l3-30Z"/>
+    <path d="M25 22v-4a7 7 0 0 1 14 0v4"/>
+  </g>
+</svg>

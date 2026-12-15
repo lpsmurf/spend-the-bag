@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Long Tail: three Solana apps built on one CoinGecko-grounded core. Spend the Bag, Payout Index, Token Room.">
+  <title>Long Tail: three Solana apps built on one CoinGecko-grounded core</title>
+  <defs>
+    <style>
+      .display { font-family: Limelight, "Bodoni 72", Didot, Georgia, serif; }
+      .sans { font-family: "Josefin Sans", Futura, "Century Gothic", "Trebuchet MS", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .rise { animation: rise 0.8s cubic-bezier(.22,1,.36,1) both; }
+      .sparkle { transform-box: fill-box; transform-origin: center; animation: twinkle 3.2s ease-in-out infinite; }
+      @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+      @media (prefers-reduced-motion: reduce) { .rise, .sparkle { animation: none; } }
+    </style>
+    <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffcc18" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#ffcc18" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowMint" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#81c89a" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#81c89a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="#fff9e6"/>
+  <ellipse cx="130" cy="60" rx="240" ry="150" fill="url(#glowGold)"/>
+  <ellipse cx="790" cy="250" rx="260" ry="140" fill="url(#glowMint)"/>
+
+  <!-- double inked poster frame -->
+  <rect x="10" y="10" width="880" height="280" fill="none" stroke="#433851" stroke-width="3"/>
+  <rect x="17" y="17" width="866" height="266" fill="none" stroke="#433851" stroke-width="1"/>
+
+  <!-- stamp seal -->
+  <g class="rise" style="animation-delay:0.05s">
+    <circle cx="72" cy="66" r="24" fill="#a62f2a" stroke="#433851" stroke-width="2.5"/>
+    <circle cx="72" cy="66" r="19" fill="none" stroke="#fff9e6" stroke-width="1.5"/>
+    <path d="M62 62 h20 l2 18 H60 Z M67 62 v-3 a5 5 0 0 1 10 0 v3" fill="none" stroke="#fff9e6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+
+  <g class="rise" style="animation-delay:0.15s">
+    <text class="display" x="108" y="76" font-size="38" fill="#433851" letter-spacing="1">Long Tail</text>
+  </g>
+  <g class="rise" style="animation-delay:0.3s">
+    <text class="sans" x="50" y="124" font-size="19" font-weight="700" fill="#5a4d6b">Three Solana apps. One grounded core.</text>
+    <text class="sans" x="50" y="150" font-size="15" font-weight="600" fill="#5a4d6b">Every number traces to a CoinGecko call. Your wallet signs everything.</text>
+  </g>
+
+  <!-- ticket stubs -->
+  <g class="rise" style="animation-delay:0.5s">
+    <rect x="50" y="184" width="236" height="62" fill="#fff0b8" stroke="#433851" stroke-width="2.5"/>
+    <rect x="55" y="189" width="226" height="52" fill="none" stroke="#433851" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>
+    <text class="display" x="68" y="212" font-size="16" fill="#433851">Spend the Bag</text>
+    <text class="sans" x="68" y="231" font-size="12.5" font-weight="700" fill="#5a4d6b">Consumer track</text>
+  </g>
+  <g class="rise" style="animation-delay:0.62s">
+    <rect x="304" y="184" width="236" height="62" fill="#d7f0df" stroke="#433851" stroke-width="2.5"/>
+    <rect x="309" y="189" width="226" height="52" fill="none" stroke="#433851" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>
+    <text class="display" x="322" y="212" font-size="16" fill="#433851">Payout Index</text>
+    <text class="sans" x="322" y="231" font-size="12.5" font-weight="700" fill="#5a4d6b">Analytics track</text>
+  </g>
+  <g class="rise" style="animation-delay:0.74s">
+    <rect x="558" y="184" width="236" height="62" fill="#d9effb" stroke="#433851" stroke-width="2.5"/>
+    <rect x="563" y="189" width="226" height="52" fill="none" stroke="#433851" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>
+    <text class="display" x="576" y="212" font-size="16" fill="#433851">Token Room</text>
+    <text class="sans" x="576" y="231" font-size="12.5" font-weight="700" fill="#5a4d6b">AI Agents track</text>
+  </g>
+
+  <!-- sparkles, as in the Fairy Dust art -->
+  <g fill="#ffcc18" stroke="#433851" stroke-width="1.5" stroke-linejoin="round">
+    <path class="sparkle" d="M818 70 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5 Z"/>
+    <path class="sparkle" style="animation-delay:1s" d="M858 118 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>
+    <path class="sparkle" style="animation-delay:2s" d="M770 126 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>
+  </g>
+
+  <text class="mono" x="850" y="272" text-anchor="end" font-size="11" fill="#5a4d6b" letter-spacing="0.6">CoinGecko x Superteam Long Tail hackathon</text>
+</svg>

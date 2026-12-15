@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+dist/
+.next/
+.vercel/
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+.next-boundary-check-*/
+test-results/
+playwright-report/
+apps/token-room/.e2e-reports/
+.firecrawl/
+

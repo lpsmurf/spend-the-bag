@@ -1,0 +1,22 @@
+{
+  "$comment": "Calls recorded into contracts/coingecko/. Mints: USDC, JUP, BONK. Extend per specs/000-core T007.",
+  "token-price": {
+    "endpoint": "/onchain/simple/networks/solana/token_price/{addresses}",
+    "params": {
+      "addresses": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v,JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+    }
+  },
+  "tokens-multi": {
+    "endpoint": "/onchain/networks/solana/tokens/multi/{addresses}",
+    "params": {
+      "addresses": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "include": "top_pools"
+    }
+  },
+  "token-info": {
+    "endpoint": "/onchain/networks/solana/tokens/{address}/info",
+    "params": { "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" }
+  },
+  "exchange-rates": { "endpoint": "/exchange_rates", "params": {} },
+  "supported-vs-currencies": { "endpoint": "/simple/supported_vs_currencies", "params": {} }
+}

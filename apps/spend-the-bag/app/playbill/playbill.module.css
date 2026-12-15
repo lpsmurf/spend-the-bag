@@ -1,0 +1,1850 @@
+/*
+ * 1930s Rubber-Hose Playbill & Pastel Cel-Cartoon Design System
+ * A 1930s playbill style, drawn as original CSS and SVG.
+ * Scoped strictly to /preview so the live / route remains 100% untouched.
+ */
+
+.playbill {
+  --pb-parchment: #fff9e6;
+  --pb-ivory: #fffdf5;
+  --pb-cream-tint: #f6eccb;
+  --pb-butter-pastel: #fff0b8;
+  --pb-marigold: #ffcc18;
+  --pb-celadon-pastel: #d7f0df;
+  --pb-celadon: #81c89a;
+  --pb-sky-pastel: #d9effb;
+  --pb-sky: #a2d6f3;
+  --pb-coral-pastel: #fadcd8;
+  --pb-crimson: #a62f2a;
+  --pb-terracotta: #b63832;
+  --pb-ink: #433851;
+  --pb-ink-deep: #332940;
+  --pb-ink-muted: #5a4d6b;
+  --pb-focus: #a62f2a;
+  --pb-radius: 2px;
+
+  position: relative;
+  min-height: 100dvh;
+  padding-bottom: 56px;
+  background-color: var(--pb-parchment);
+  color: var(--pb-ink);
+  color-scheme: light;
+  font-family: var(--font-vogue), "Josefin Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* GPU-safe fixed paper & film-cel grain overlay (never repaints on scroll) */
+.playbill::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Override bare globals.css element rules inside .playbill */
+.playbill .main {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+:where(.playbill) :where(h1, h2, h3, h4, p) {
+  margin: 0;
+  color: inherit;
+}
+
+.playbill h1,
+.playbill h2,
+.playbill h3 {
+  text-wrap: balance;
+}
+
+.playbill p,
+.playbill li,
+.playbill dd {
+  text-wrap: pretty;
+}
+
+:where(.playbill) p {
+  max-width: 60ch;
+}
+
+.playbill a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.playbill :focus-visible {
+  outline: 3px solid var(--pb-focus);
+  outline-offset: 3px;
+}
+
+/* Preview Mode Top Notice Strip */
+.previewNotice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  padding: 6px 16px;
+  background: var(--pb-ink);
+  color: var(--pb-parchment);
+  border-bottom: 2px solid var(--pb-marigold);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.previewNotice a {
+  color: var(--pb-marigold);
+  font-weight: 700;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -72px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--pb-marigold);
+  color: var(--pb-ink);
+  border: 2px solid var(--pb-ink);
+  border-radius: var(--pb-radius);
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--pb-ink);
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Top Playbill Header (sits outside & directly above the inked poster frame)
+   ========================================================================== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 249, 230, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--pb-ink);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(94%, 1160px);
+  height: 68px;
+  margin: 0 auto;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.stampSeal {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--pb-crimson);
+  color: var(--pb-parchment);
+  border: 2px solid var(--pb-ink);
+  box-shadow:
+    inset 0 0 0 1.5px var(--pb-parchment),
+    2px 2px 0 var(--pb-ink);
+  flex: none;
+}
+
+.wordmarkText {
+  font-family: var(--font-showbill), "Limelight", Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--pb-ink);
+}
+
+/* Double-ruled horizontal navigation strip */
+.nav {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-top: 2px solid var(--pb-ink);
+  border-bottom: 2px solid var(--pb-ink);
+  position: relative;
+  white-space: nowrap;
+}
+
+.nav::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2px;
+  bottom: 2px;
+  border-top: 1px solid rgba(67, 56, 81, 0.35);
+  border-bottom: 1px solid rgba(67, 56, 81, 0.35);
+  pointer-events: none;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--pb-ink);
+  transition:
+    color 140ms ease,
+    transform 140ms ease;
+}
+
+.nav a:hover {
+  color: var(--pb-crimson);
+  transform: translateY(-1px);
+}
+
+@media (min-width: 980px) {
+  .nav {
+    display: inline-flex;
+  }
+}
+
+/* ==========================================================================
+   Buttons: Scalloped Vintage Ticket-Stub Primary & Crisp Ink Secondary
+   ========================================================================== */
+.ticketBtn,
+.btnSecondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 2px solid var(--pb-ink);
+  border-radius: var(--pb-radius);
+  font-family: var(--font-vogue), "Josefin Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease;
+}
+
+.ticketBtn {
+  background: var(--pb-marigold);
+  color: var(--pb-ink);
+  box-shadow: 3px 3px 0 var(--pb-ink);
+}
+
+/* Inner vintage ticket stitch line */
+.ticketBtn::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed rgba(67, 56, 81, 0.5);
+  pointer-events: none;
+}
+
+.ticketBtn:hover:not(:disabled) {
+  background: #ffd644;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--pb-ink);
+}
+
+.ticketBtn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--pb-ink);
+}
+
+.ticketBtn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btnSecondary {
+  background: var(--pb-ivory);
+  color: var(--pb-ink);
+  box-shadow: 3px 3px 0 var(--pb-ink);
+}
+
+.btnSecondary:hover {
+  background: var(--pb-butter-pastel);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--pb-ink);
+}
+
+.btnSecondary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--pb-ink);
+}
+
+.btnCompact {
+  padding: 9px 14px;
+  font-size: 13px;
+}
+
+.walletConnected {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.linkButton {
+  background: none;
+  border: 0;
+  padding: 8px 4px;
+  min-height: 40px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pb-ink-muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Continuous Double-Inked Vertical Poster Frame
+   ========================================================================== */
+.posterStage {
+  width: min(calc(100% - 16px), 1160px);
+  margin: 18px auto 0;
+  overflow-x: clip;
+  position: relative;
+}
+
+.posterBorderOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  border: 3px solid var(--pb-ink);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 249, 230, 0.85),
+    inset 0 0 0 4.5px var(--pb-ink);
+}
+
+@media (min-width: 768px) {
+  .posterStage {
+    width: min(94%, 1160px);
+    margin-top: 24px;
+  }
+}
+
+.chapterInner {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+@media (min-width: 768px) {
+  .chapterInner {
+    padding: 0 36px;
+  }
+}
+
+.playbill section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* 4-Line Horizontal Staff Flourish (musical staff heading ornament) */
+.staffHeading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.staffRules {
+  display: none;
+  flex: 1;
+  max-width: 140px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  opacity: 0.72;
+}
+
+@media (min-width: 640px) {
+  .staffRules {
+    display: block;
+  }
+}
+
+.chapterTitle {
+  font-family: var(--font-showbill), "Limelight", Georgia, serif;
+  font-size: clamp(26px, 3.4vw, 38px);
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.chapterLead {
+  max-width: 58ch;
+  margin: 0 auto 36px;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--pb-ink-muted);
+}
+
+/* ==========================================================================
+   Chapter 1: Hero Stage + Fairy Dust Mascot + Double-Matted Bag Console
+   ========================================================================== */
+.hero {
+  padding: 28px 0 36px;
+  background:
+    radial-gradient(circle at 16% 18%, rgba(255, 204, 24, 0.2), transparent 44%),
+    radial-gradient(circle at 82% 14%, rgba(129, 200, 154, 0.22), transparent 42%),
+    var(--pb-parchment);
+}
+
+@media (min-width: 960px) {
+  .hero {
+    padding: 42px 0 48px;
+  }
+}
+
+.heroGrid {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .heroGrid {
+    grid-template-columns: 1.04fr 0.96fr;
+    gap: 44px;
+  }
+}
+
+/* Single eyebrow on the entire page (eyebrow count = 1 <= ceil(8/3)) */
+.heroEyebrow {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 14px;
+  background: var(--pb-celadon-pastel);
+  border: 1.5px solid var(--pb-ink);
+  box-shadow: 2px 2px 0 var(--pb-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pb-ink-deep);
+}
+
+.h1 {
+  font-family: var(--font-showbill), "Limelight", Georgia, serif;
+  font-size: clamp(27px, 3.05vw, 39px);
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  hyphens: none;
+  color: var(--pb-ink);
+}
+
+.heroSub {
+  margin-top: 14px;
+  max-width: 44ch;
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--pb-ink-muted);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+/* Fairy Dust Mascot Spotlight Card in Hero */
+.mascotSpot {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 12px 16px 12px 12px;
+  background: var(--pb-parchment);
+  border: 2px solid var(--pb-ink);
+  box-shadow: 3px 3px 0 var(--pb-ink);
+}
+
+@media (min-width: 640px) {
+  .mascotSpot {
+    grid-template-columns: 136px 1fr;
+    gap: 20px;
+  }
+}
+
+.mascotArtWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #fdf8e7;
+  overflow: hidden;
+}
+
+.mascotImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+}
+
+.mascotName {
+  font-family: var(--font-showbill), "Limelight", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--pb-crimson);
+}
+
+.mascotBio {
+  margin-top: 4px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--pb-ink);
+}
+
+/* ==========================================================================
+   Double-Matted Interactive Bag Console (#app) — Skins HoldingsView cleanly
+   ========================================================================== */
+.appFrame {
+  --bg: var(--pb-ivory);
+  --fg: var(--pb-ink);
+  --muted: var(--pb-ink-muted);
+  --line: rgba(67, 56, 81, 0.24);
+  --accent: #1d5e3a;
+  --warn: #804800;
+  --off: #5a4d6b;
+
+  padding: 20px;
+  background: var(--pb-ivory);
+  color: var(--pb-ink);
+  border: 3px solid var(--pb-ink);
+  box-shadow:
+    inset 0 0 0 5px var(--pb-marigold),
+    inset 0 0 0 7px var(--pb-ink),
+    3px 3px 0 var(--pb-ink);
+  min-width: 0;
+  scroll-margin-top: 84px;
+}
+
+@media (min-width: 640px) {
+  .appFrame {
+    padding: 26px;
+  }
+}
+
+.appHeaderBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 2px double var(--pb-ink);
+}
+
+.appTitle {
+  font-family: var(--font-showbill), "Limelight", Georgia, serif;
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 400;
+}
+
+.appStamp {
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pb-crimson);
+}
+
+/* Scoped overrides for HoldingsView / BuyPanel / GivePanel inside .appFrame */
+.appFrame :global(.toolbar) button {
+  background: var(--pb-marigold);
+  color: var(--pb-ink);
+  border: 2px solid var(--pb-ink);
+  border-radius: var(--pb-radius);
+  box-shadow: 3px 3px 0 var(--pb-ink);
+  font-family: var(--font-vogue), sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.appFrame :global(select),
+.appFrame :global(.field input) {
+  background: var(--pb-parchment);
+  color: var(--pb-ink);
+  border: 1.5px solid var(--pb-ink);
+  border-radius: var(--pb-radius);
+  padding: 7px 10px;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.appFrame :global(.total) {
+  font-family: var(--font-vogue), sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--pb-ink);
+}
+
+.appFrame :global(.worth) {
+  font-family: var(--font-jb-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+
+.appFrame :global(.badge) {
+  border-radius: var(--pb-radius);
+  border: 1px solid var(--pb-ink);
+  font-weight: 700;
+  background: var(--pb-cream-tint);
+  color: var(--pb-ink);
+}
+
+.appFrame :global(.badge.spendable) {
+  background: var(--pb-celadon-pastel);
+  color: #164e2e;
+}
+
+.appFrame :global(.badge.thin) {
+  background: var(--pb-butter-pastel);
+  color: #6e3b00;
+}
+
+.appFrame :global(.chip) {
+  border-radius: var(--pb-radius);
+  border: 1.5px solid var(--pb-ink);
+  background: var(--pb-parchment);
+  color: var(--pb-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.appFrame :global(.chip.on) {
+  background: var(--pb-marigold);
+  color: var(--pb-ink);
+  box-shadow: 2px 2px 0 var(--pb-ink);
+}
+
+.appFrame :global(.primary) {
+  background: var(--pb-crimson);
+  color: var(--pb-parchment);
+  border: 2px solid var(--pb-ink);
+  border-radius: var(--pb-radius);
+  box-shadow: 3px 3px 0 var(--pb-ink);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.appFrame :global(.primary:hover:not(:disabled)) {
+  background: var(--pb-terracotta);
+}
+
+.appFrame :global(.link) {
+  color: var(--pb-crimson);
+  font-weight: 700;
+}
+
+.appFrame :global(.sweep),
+.appFrame :global(.confirm-box) {
+  background: var(--pb-parchment);
+  border: 1.5px solid var(--pb-ink);
+  border-radius: var(--pb-radius);
+}
+
+.appFrame :global(.receipt) {
+  background: var(--pb-celadon-pastel);
+  border: 2px solid var(--pb-ink);
+  border-radius: var(--pb-radius);
+  color: var(--pb-ink-deep);
+}
+
+.appFrame :global(.error-box) {
+  background: var(--pb-coral-pastel);
+  border: 2px solid var(--pb-crimson);
+  border-radius: var(--pb-radius);
+  color: #7a1c18;
+}
+
+/* ==========================================================================
+   Theatrical Playbill Ribbon Banner ("The All-Cartoon Magical Wondergame" bar)
+   ========================================================================== */
+.ribbonBanner {
+  padding: 13px 18px;
+  background: var(--pb-ink);
+  color: var(--pb-parchment);
+  border-top: 3px solid var(--pb-ink);
+  border-bottom: 3px solid var(--pb-ink);
+  box-shadow:
+    inset 0 2px 0 var(--pb-marigold),
+    inset 0 -2px 0 var(--pb-marigold);
+  text-align: center;
+}
+
+.ribbonText {
+  max-width: none;
+  margin: 0 auto;
+  font-family: var(--font-showbill), "Limelight", Georgia, serif;
+  font-size: clamp(14px, 1.7vw, 18px);
+  letter-spacing: 0.05em;
+  color: var(--pb-parchment);
+}
+
+/* ==========================================================================
+   Chapter 2: Causes on Solana (Pastel Celadon Mint)
+   ========================================================================== */
+.causesChapter {
+  padding: 52px 0 56px;
+  background: var(--pb-celadon-pastel);
+  border-bottom: 3px solid var(--pb-ink);
+}
+
+.causesWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: clip;
+  padding: 4px 0;
+}
+
+.causesWrap :global(.carousel-container) {
+  width: 100%;
+}
+
+.causesWrap :global(.carousel-card.is-custom) {
+  background: transparent;
+  box-shadow: none;
+}
+
+.causesWrap :global(.carousel-card-rim) {
+  display: none;
+}
+
+.causesWrap :global(.carousel-arrow) {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--pb-radius);
+  background: var(--pb-ivory);
+  border: 2px solid var(--pb-ink);
+  box-shadow: 2px 2px 0 var(--pb-ink);
+  color: var(--pb-ink);
+}
+
+.causesWrap :global(.carousel-dot) {
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.causeSlide {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--pb-ivory);
+  color: var(--pb-ink);
+  border: 2.5px solid var(--pb-ink);
+  box-shadow: inset 0 0 0 3px var(--pb-parchment);
+  overflow: hidden;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.causeFeatured {
+  box-shadow:
+    inset 0 0 0 4px var(--pb-marigold),
+    inset 0 0 0 5.5px var(--pb-ink);
+}
+
+.causeCover {
+  position: relative;
+  flex: 0 0 124px;
+  display: grid;
+  place-items: center;
+  background: var(--pb-parchment);
+  border-bottom: 2px solid var(--pb-ink);
+}
+
+.causeCoverImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.causeCoverImgFit {
+  object-fit: contain;
+  padding: 14px 20px;
+  background: var(--pb-ivory);
+}
+
+.causeCoverFeatured {
+  background: var(--pb-butter-pastel);
+}
+
+.causeMonogram {
+  font-family: var(--font-showbill), "Limelight", Georgia, serif;
+  font-size: 42px;
+  line-height: 1;
+  color: var(--pb-ink);
+}
+
+.causeBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.causeBadge {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pb-ink-muted);
+}
+
+.causeBadgeApp {
+  color: var(--pb-crimson);
+}
+
+.causeTitle {
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.causeCampaign {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--pb-crimson);
+}
+
+.causeText {
+  font-size: 14.5px;
+  line-height: 1.48;
+  color: var(--pb-ink-muted);
+}
+
+.causeWallet {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--pb-ink-muted);
+}
+
+.causeWallet code {
+  font-family: var(--font-jb-mono), ui-monospace, monospace;
+  color: var(--pb-ink);
+  background: var(--pb-butter-pastel);
+  border: 1px solid var(--pb-ink);
+  padding: 1px 6px;
+}
+
+.causeFacts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.causeFacts dt {
+  font-weight: 700;
+  color: var(--pb-ink-muted);
+}
+
+.causeFacts dd {
+  margin: 0;
+  color: var(--pb-ink);
+}
+
+.causeActions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding-top: 6px;
+}
+
+.causeBody a {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pb-ink);
+  text-decoration: underline;
+}
+
+.causeBody a.causePrimary {
+  padding: 9px 16px;
+  background: var(--pb-crimson);
+  color: var(--pb-parchment);
+  border: 2px solid var(--pb-ink);
+  box-shadow: 2px 2px 0 var(--pb-ink);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.causeBody a.causePrimary:hover {
+  background: var(--pb-terracotta);
+}
+
+@media (min-width: 640px) {
+  .causeSlide {
+    flex-direction: row;
+  }
+  .causeCover {
+    flex: 0 0 236px;
+    border-bottom: 0;
+    border-right: 2px solid var(--pb-ink);
+  }
+  .causeMonogram {
+    font-size: 60px;
+  }
+  .causeBody {
+    padding: 24px;
+    gap: 9px;
+  }
+}
+
+.causePause {
+  margin-top: 14px;
+  padding: 8px 16px;
+  min-height: 40px;
+  background: var(--pb-ivory);
+  color: var(--pb-ink);
+  border: 2px solid var(--pb-ink);
+  box-shadow: 2px 2px 0 var(--pb-ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Chapter 3: How It Works (Pastel Butter-Marigold 3-Act Ticket Strip + Seal)
+   ========================================================================== */
+.howChapter {
+  padding: 56px 0 52px;
+  background: var(--pb-butter-pastel);
+  border-bottom: 3px solid var(--pb-ink);
+  position: relative;
+}
+
+.actsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 900px) {
+  .actsList {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+  .actTicket:nth-child(2) {
+    transform: translateY(-8px);
+  }
+}
+
+.actTicket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+  background: var(--pb-ivory);
+  border: 2.5px solid var(--pb-ink);
+  box-shadow: 3px 3px 0 var(--pb-ink);
+}
+
+.actTicket::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed rgba(67, 56, 81, 0.36);
+  pointer-events: none;
+}
+
+.actMedallion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  margin-bottom: 10px;
+  color: var(--pb-crimson);
+  font-family: var(--font-showbill), "Limelight", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+.actTitle {
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.actText {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--pb-ink-muted);
+}
+
+/* Gold seal (original Spend the Bag quality seal) */
+.goldSealRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+.goldSeal {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 22px;
+  background: var(--pb-marigold);
+  border: 2px solid var(--pb-ink);
+  box-shadow:
+    inset 0 0 0 2px var(--pb-parchment),
+    3px 3px 0 var(--pb-ink);
+  text-align: left;
+}
+
+.goldSealStar {
+  font-family: var(--font-showbill), "Limelight", Georgia, serif;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--pb-crimson);
+}
+
+.goldSealLabel {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--pb-ink);
+}
+
+/* ==========================================================================
+   Chapter 4: What the App Does (Warm Parchment 2-Column Broadsheet Ledger)
+   ========================================================================== */
+.featuresChapter {
+  padding: 56px 0;
+  background: var(--pb-parchment);
+  border-bottom: 3px solid var(--pb-ink);
+}
+
+.ledgerGrid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  border-top: 2px solid var(--pb-ink);
+  border-left: 2px solid var(--pb-ink);
+}
+
+@media (min-width: 768px) {
+  .ledgerGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.ledgerCell {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 24px 22px;
+  background: var(--pb-ivory);
+  border-right: 2px solid var(--pb-ink);
+  border-bottom: 2px solid var(--pb-ink);
+}
+
+.ledgerIconBox {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--pb-crimson);
+}
+
+.ledgerCell:nth-child(4n + 1) .ledgerIconBox {
+  color: var(--pb-crimson);
+}
+.ledgerCell:nth-child(4n + 2) .ledgerIconBox {
+  color: #1d5e3a;
+}
+.ledgerCell:nth-child(4n + 3) .ledgerIconBox {
+  color: var(--pb-ink);
+}
+.ledgerCell:nth-child(4n + 4) .ledgerIconBox {
+  color: var(--pb-terracotta);
+}
+
+.ledgerTitle {
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.ledgerText {
+  margin-top: 6px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--pb-ink-muted);
+}
+
+/* ==========================================================================
+   Chapter 5: What You Can Get + Fairy Dust Prize Counter (Pastel Cel Sky)
+   ========================================================================== */
+.catalogChapter {
+  padding: 56px 0;
+  background: var(--pb-sky-pastel);
+  border-bottom: 3px solid var(--pb-ink);
+}
+
+.prizeBanner {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+  padding: 20px;
+  margin-bottom: 28px;
+  background: var(--pb-parchment);
+  border: 2.5px solid var(--pb-ink);
+  box-shadow: 3px 3px 0 var(--pb-ink);
+}
+
+@media (min-width: 720px) {
+  .prizeBanner {
+    grid-template-columns: 156px 1fr auto;
+    padding: 22px 28px;
+  }
+}
+
+.prizeCompanionWrap {
+  width: 132px;
+  height: 132px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #fdf8e7;
+  overflow: hidden;
+}
+
+.prizeBannerTitle {
+  font-family: var(--font-showbill), "Limelight", Georgia, serif;
+  font-size: 23px;
+  line-height: 1.2;
+  color: var(--pb-ink);
+}
+
+.prizeBannerText {
+  margin-top: 6px;
+  max-width: 52ch;
+  font-size: 15.5px;
+  color: var(--pb-ink-muted);
+}
+
+.prizeStrip {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .prizeStrip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .prizeStrip {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.prizeCard {
+  display: flex;
+  flex-direction: column;
+  background: var(--pb-ivory);
+  border: 2.5px solid var(--pb-ink);
+  box-shadow: 3px 3px 0 var(--pb-ink);
+}
+
+.prizeCardTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--pb-ink);
+  font-weight: 700;
+}
+
+.prizeCard:nth-child(1) .prizeCardTop {
+  background: var(--pb-butter-pastel);
+}
+.prizeCard:nth-child(2) .prizeCardTop {
+  background: var(--pb-celadon-pastel);
+}
+.prizeCard:nth-child(3) .prizeCardTop {
+  background: var(--pb-parchment);
+}
+.prizeCard:nth-child(4) .prizeCardTop {
+  background: var(--pb-coral-pastel);
+}
+
+.prizeCardBody {
+  padding: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--pb-ink-muted);
+}
+
+.catalogNote {
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pb-ink);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Chapter 6: Safety Charter (Pastel Vintage Blush-Coral + Signed Sheet)
+   ========================================================================== */
+.safetyChapter {
+  padding: 56px 0;
+  background: var(--pb-coral-pastel);
+  border-bottom: 3px solid var(--pb-ink);
+}
+
+.safetyLayout {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .safetyLayout {
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: 40px;
+  }
+}
+
+.safetyIntro p {
+  margin-top: 12px;
+  font-size: 16.5px;
+  color: var(--pb-ink);
+}
+
+.waxSeal {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 8px 16px;
+  background: var(--pb-crimson);
+  color: var(--pb-parchment);
+  border: 2px solid var(--pb-ink);
+  box-shadow: 3px 3px 0 var(--pb-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.safetySheet {
+  list-style: none;
+  margin: 0;
+  padding: 24px;
+  background: var(--pb-ivory);
+  border: 3px solid var(--pb-ink);
+  box-shadow:
+    inset 0 0 0 3px var(--pb-parchment),
+    inset 0 0 0 4.5px var(--pb-ink),
+    3px 3px 0 var(--pb-ink);
+  display: grid;
+  gap: 14px;
+}
+
+.safetyRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  max-width: 58ch;
+}
+
+.safetyCheck {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  color: #1d5e3a;
+}
+
+/* ==========================================================================
+   Chapter 7: Claude MCP Console (Deep Inkwell Plum Frame)
+   ========================================================================== */
+.mcpChapter {
+  padding: 52px 0;
+  background: var(--pb-ink);
+  color: var(--pb-parchment);
+  border-bottom: 3px solid var(--pb-ink);
+}
+
+.mcpOrnamentRule,
+.mcpOrnamentRuleBottom {
+  height: 8px;
+  border-top: 2px solid var(--pb-parchment);
+  border-bottom: 1px solid rgba(255, 249, 230, 0.55);
+  margin-bottom: 28px;
+}
+
+.mcpOrnamentRuleBottom {
+  margin-top: 32px;
+  margin-bottom: 0;
+}
+
+.mcpHeadingWrap {
+  color: var(--pb-parchment);
+}
+
+.mcpLead {
+  max-width: 58ch;
+  margin: 0 auto 26px;
+  text-align: center;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--pb-parchment);
+}
+
+.mcpSteps {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 14px;
+  max-width: 62ch;
+  display: grid;
+  gap: 10px;
+}
+
+.mcpStep {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 249, 230, 0.28);
+  font-size: 15.5px;
+  max-width: 60ch;
+}
+
+.mcpStepNo {
+  font-family: var(--font-jb-mono), ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pb-marigold);
+}
+
+.mcpNote {
+  margin: 12px 0 24px;
+  max-width: 50ch;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #ede3c8;
+}
+
+.mcpSubheading {
+  margin: 36px 0 12px;
+  font-family: var(--font-showbill), "Limelight", Georgia, serif;
+  font-size: 22px;
+  color: var(--pb-marigold);
+}
+
+.mcpTabsBox {
+  background: var(--pb-ivory);
+  color: var(--pb-ink);
+  border: 2.5px solid var(--pb-parchment);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.mcpTablist {
+  display: flex;
+  gap: 4px;
+  padding: 8px 8px 0;
+  background: var(--pb-cream-tint);
+  border-bottom: 2px solid var(--pb-ink);
+  overflow-x: auto;
+}
+
+.mcpTab {
+  appearance: none;
+  background: transparent;
+  border: 2px solid transparent;
+  border-bottom: 0;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pb-ink-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mcpTab[aria-selected="true"] {
+  background: var(--pb-ivory);
+  color: var(--pb-ink);
+  border-color: var(--pb-ink);
+  margin-bottom: -2px;
+  padding-bottom: 12px;
+}
+
+.mcpPanel {
+  padding: 18px;
+}
+
+.mcpPanel[hidden] {
+  display: none;
+}
+
+.mcpPanelIntro {
+  margin-bottom: 12px;
+  font-size: 14.5px;
+  color: var(--pb-ink-muted);
+}
+
+.mcpCodeCard {
+  border-top: 1.5px solid var(--pb-ink);
+  margin-bottom: 12px;
+}
+
+.mcpCodeCard:last-child {
+  margin-bottom: 0;
+}
+
+.mcpCodeBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(67, 56, 81, 0.35);
+}
+
+.mcpCodeLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pb-ink);
+}
+
+.mcpCopyBtn {
+  min-width: 44px;
+  min-height: 36px;
+  padding: 4px 14px;
+  background: var(--pb-ivory);
+  color: var(--pb-ink);
+  border: 1.5px solid var(--pb-ink);
+  box-shadow: 2px 2px 0 var(--pb-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mcpCopyFail {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--pb-crimson);
+}
+
+.mcpPre {
+  margin: 0;
+  padding: 14px;
+  overflow-x: auto;
+  font-family: var(--font-jb-mono), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--pb-ink);
+  tab-size: 2;
+}
+
+.mcpTableWrap {
+  overflow-x: auto;
+  background: var(--pb-ivory);
+  color: var(--pb-ink);
+  border: 2px solid var(--pb-parchment);
+}
+
+.mcpTable {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.mcpTable th,
+.mcpTable td {
+  padding: 11px 14px;
+  border-bottom: 1.5px solid rgba(67, 56, 81, 0.22);
+  vertical-align: top;
+}
+
+.mcpTable thead th {
+  background: var(--pb-butter-pastel);
+  border-bottom: 2px solid var(--pb-ink);
+  font-weight: 700;
+  color: var(--pb-ink);
+}
+
+.mcpTable code {
+  font-family: var(--font-jb-mono), ui-monospace, monospace;
+  font-size: 12.5px;
+}
+
+.mcpChat {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.mcpMsgYou,
+.mcpMsgClaude {
+  max-width: 48ch;
+  padding: 14px 18px;
+  color: var(--pb-ink);
+  border: 2px solid var(--pb-ink);
+}
+
+.mcpMsgYou {
+  justify-self: end;
+  background: var(--pb-butter-pastel);
+}
+
+.mcpMsgClaude {
+  justify-self: start;
+  background: var(--pb-ivory);
+}
+
+.mcpWho {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mcpToolsUsed {
+  margin-left: 10px;
+  font-family: var(--font-jb-mono), ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--pb-ink-muted);
+}
+
+.mcpMsgText {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   Chapter 8: Questions Broadsheet (#faq) & Marigold Colophon Footer
+   ========================================================================== */
+.faqChapter {
+  padding: 56px 0;
+  background: var(--pb-parchment);
+  border-bottom: 3px solid var(--pb-ink);
+}
+
+.faqList {
+  max-width: 64ch;
+  margin: 0 auto;
+  border-top: 2px solid var(--pb-ink);
+}
+
+.faqItem {
+  border-bottom: 1.5px solid var(--pb-ink);
+}
+
+.faqSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 8px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqQ {
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.faqToggle {
+  position: relative;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  background: var(--pb-butter-pastel);
+  border: 1.5px solid var(--pb-ink);
+  transition: transform 150ms ease;
+}
+
+.faqToggle::before,
+.faqToggle::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 5px;
+  width: 13px;
+  height: 2px;
+  background: var(--pb-ink);
+}
+
+.faqToggle::after {
+  transform: rotate(90deg);
+}
+
+.faqItem[open] .faqToggle {
+  background: var(--pb-marigold);
+  transform: rotate(45deg);
+}
+
+.faqAnswer {
+  padding: 0 36px 20px 8px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--pb-ink-muted);
+}
+
+.faqLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--pb-crimson);
+}
+
+/* Goldenrod Footer Band + Special Arrangement Colophon */
+.footerBand {
+  padding: 36px 0;
+  background: var(--pb-marigold);
+  border-bottom: 2px solid var(--pb-ink);
+}
+
+.footerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footerMeta {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pb-ink);
+}
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.colophon {
+  padding: 20px 18px;
+  background: var(--pb-ivory);
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--pb-ink-muted);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.colophon a {
+  color: var(--pb-ink);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Vintage Handbill Dialog (PreviewGivePopup)
+   ========================================================================== */
+.popupDialog {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 6px;
+  background: var(--pb-marigold);
+  color: var(--pb-ink);
+  border: 3px solid var(--pb-ink);
+  box-shadow: 8px 8px 0 var(--pb-ink);
+  font-family: var(--font-vogue), "Josefin Sans", sans-serif;
+  overflow: auto;
+}
+
+.popupDialog::backdrop {
+  background: rgba(51, 41, 64, 0.6);
+}
+
+.popupInner {
+  position: relative;
+  padding: 26px 22px 22px;
+  background: var(--pb-ivory);
+  border: 2px solid var(--pb-ink);
+}
+
+.popupClose {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--pb-parchment);
+  color: var(--pb-ink);
+  border: 1.5px solid var(--pb-ink);
+  cursor: pointer;
+}
+
+:where(.popupInner) :where(h2, p) {
+  margin: 0;
+}
+
+.popupStamp {
+  display: inline-block;
+  padding: 2px 10px;
+  margin-bottom: 10px;
+  background: var(--pb-celadon-pastel);
+  border: 1.5px solid var(--pb-ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.popupTitle {
+  padding-right: 36px;
+  margin-bottom: 10px;
+  font-family: var(--font-showbill), "Limelight", Georgia, serif;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.popupText {
+  margin-bottom: 12px;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.popupNote {
+  margin-bottom: 20px;
+  font-size: 13.5px;
+  color: var(--pb-ink-muted);
+}
+
+.popupActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  .headerInner {
+    height: 62px;
+  }
+  .wordmarkText {
+    font-size: 17px;
+  }
+  .mascotSpot {
+    grid-template-columns: 92px 1fr;
+  }
+}
+
+/* Reduced Motion Guardrail (mandatory) */
+@media (prefers-reduced-motion: reduce) {
+  .playbill *,
+  .playbill *::before,
+  .playbill *::after,
+  .popupDialog,
+  .popupDialog::backdrop {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
